@@ -40,12 +40,19 @@ type ListQuery struct {
 	PageSize int `form:"page_size" binding:"omitempty,min=1,max=200"`
 }
 
+// 默认分页参数：页码从 1 开始，每页 20 条。
+const (
+	DefaultPage     = 1
+	DefaultPageSize = 20
+	MaxPageSize     = 200
+)
+
 func (q *ListQuery) Normalize() {
 	if q.Page <= 0 {
-		q.Page = 0
+		q.Page = DefaultPage
 	}
-	if q.PageSize <= 0 {
-		q.PageSize = 0
+	if q.PageSize <= 0 || q.PageSize > MaxPageSize {
+		q.PageSize = DefaultPageSize
 	}
 }
 
