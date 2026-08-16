@@ -11,7 +11,7 @@ const (
 
 func (t CampsiteType) Valid() bool {
 	switch t {
-	case TypeRV, TypeCabin:
+	case TypeTent, TypeRV, TypeCabin:
 		return true
 	}
 	return false
