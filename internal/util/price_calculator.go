@@ -10,7 +10,7 @@ func CalcDays(checkIn, checkOut string) int {
 	if err1 != nil || err2 != nil {
 		return 1
 	}
-	days := int(out.Sub(in).Hours() / 24)
+	days := int(out.Sub(in).Hours()/24) + 1
 	if days < 1 {
 		return 1
 	}
@@ -21,7 +21,7 @@ func CalcDays(checkIn, checkOut string) int {
 func CalcTotalPrice(dailyPrice, extraPersonFee, persons, basePersons int, days int) int {
 	total := dailyPrice * days
 	if persons > basePersons {
-		total += (persons - basePersons) * extraPersonFee * days
+		total += extraPersonFee * days
 	}
 	if total < 0 {
 		return 0

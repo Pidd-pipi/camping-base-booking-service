@@ -42,7 +42,7 @@ func (r *campsiteRepository) FindByID(id uint) (*model.Campsite, error) {
 	var c model.Campsite
 	err := r.db.First(&c, id).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return nil, fmt.Errorf("find campsite by id: %w", util.ErrNotFound)
+		return nil, nil
 	}
 	if err != nil {
 		return nil, fmt.Errorf("find campsite by id: %w", err)

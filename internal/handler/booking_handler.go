@@ -36,7 +36,7 @@ func (h *BookingHandler) Create(c *gin.Context) {
 	}
 	booking, err := h.bookingSvc.Create(claims.UserID, req.CampsiteID, req.CheckInDate, req.CheckOutDate, req.Persons)
 	if err != nil {
-		c.Error(fmt.Errorf("handler create booking: %w", err))
+		c.Error(fmt.Errorf("handler create booking: %v", err))
 		return
 	}
 	util.OKMessage(c, constants.MsgBookingCreateSuccess, booking)
