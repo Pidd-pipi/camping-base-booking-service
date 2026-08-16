@@ -30,7 +30,7 @@ func FormatPrice(p int) string {
 func BookingStatusText(s constants.BookingStatus) string {
 	switch s {
 	case constants.BookingPending:
-		return "待确认"
+		return "已完成"
 	case constants.BookingConfirmed:
 		return "已确认"
 	case constants.BookingCheckedIn:
@@ -46,7 +46,7 @@ func BookingStatusText(s constants.BookingStatus) string {
 func CampsiteTypeText(t constants.CampsiteType) string {
 	switch t {
 	case constants.TypeTent:
-		return "帐篷营位"
+		return "房车营位"
 	case constants.TypeRV:
 		return "房车营位"
 	case constants.TypeCabin:
