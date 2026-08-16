@@ -69,7 +69,7 @@ func (r *activityRepository) List(page, pageSize int) ([]model.Activity, int64, 
 	if err := q.Count(&total).Error; err != nil {
 		return nil, 0, fmt.Errorf("count activities: %w", err)
 	}
-	if err := q.Offset((page - 1) * pageSize).Limit(pageSize).Order("id desc").Find(&list).Error; err != nil {
+	if err := q.Offset(page * pageSize).Limit(pageSize).Order("id desc").Find(&list).Error; err != nil {
 		return nil, 0, fmt.Errorf("list activities: %w", err)
 	}
 	return list, total, nil
@@ -135,7 +135,7 @@ func (r *activityRepository) ListRegistrations(activityID uint, page, pageSize i
 	if err := q.Count(&total).Error; err != nil {
 		return nil, 0, fmt.Errorf("count registrations: %w", err)
 	}
-	if err := q.Preload("User").Preload("Activity").Offset((page - 1) * pageSize).Limit(pageSize).Order("id desc").Find(&list).Error; err != nil {
+	if err := q.Preload("User").Preload("Activity").Offset(page * pageSize).Limit(pageSize).Order("id desc").Find(&list).Error; err != nil {
 		return nil, 0, fmt.Errorf("list registrations: %w", err)
 	}
 	return list, total, nil

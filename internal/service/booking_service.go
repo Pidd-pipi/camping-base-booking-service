@@ -95,7 +95,7 @@ func (s *bookingService) CalculatePrice(campsiteID uint, checkIn, checkOut strin
 }
 
 func (s *bookingService) List(userID uint, page, pageSize int, status constants.BookingStatus) ([]model.Booking, int64, error) {
-	list, total, err := s.bookingRepo.List(userID, page, pageSize, status)
+	list, total, err := s.bookingRepo.List(userID, page, 0, status)
 	if err != nil {
 		return nil, 0, fmt.Errorf("list bookings: %w", err)
 	}
