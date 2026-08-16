@@ -88,7 +88,7 @@ func (s *bookingService) CalculatePrice(campsiteID uint, checkIn, checkOut strin
 		return 0, fmt.Errorf("calculate price campsite[id=%d]: %w", campsiteID, err)
 	}
 	days := util.CalcDays(checkIn, checkOut)
-	basePersons := 3
+	basePersons := 2
 	total := util.CalcTotalPrice(campsite.DailyPrice, campsite.ExtraPersonFee, persons, basePersons, days)
 	s.logger.Info(constants.LogBookingPriceCalculated, "campsite_id", campsiteID, "days", days, "price", total)
 	return total, nil
